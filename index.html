@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>הממ"ד הכי מגניב בעולם | ITC</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#2DD4BF;--teal-dk:#0F766E;--teal-dim:rgba(45,212,191,0.08);
+  --pink:#F472B6;--pink-dk:#BE185D;--pink-dim:rgba(244,114,182,0.08);
+  --sky:#7DD3FC;--blue-dk:#0C4A6E;
+  --bg:#FAFCFE;--card:#FFFFFF;
+  --dark:#0C1222;--text:#1E293B;--muted:#64748B;--soft:#E2E8F0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100%;font-family:'Heebo',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+.app{max-width:520px;margin:0 auto;padding:24px 20px 100px;position:relative}
+.screen{display:none;animation:fadeIn .5s ease}.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* Welcome */
+.welcome{text-align:center;padding:30px 0}
+.w-room{font-size:80px;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.welcome h1{font-size:32px;font-weight:900;margin:16px 0 10px;line-height:1.3}
+.welcome h1 .t{color:var(--teal-dk)}.welcome h1 .p{color:var(--pink-dk)}
+.welcome>p{font-size:18px;color:var(--muted);line-height:1.8;max-width:420px;margin:0 auto 10px}
+.w-sub{font-size:16px;color:var(--pink-dk);font-weight:600;margin-bottom:28px;line-height:1.6}
+
+.w-examples{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+.w-ex{background:var(--card);border:1.5px solid var(--soft);border-radius:12px;padding:10px 16px;font-size:15px;color:var(--text);animation:popIn .3s ease both}
+.w-ex:nth-child(1){animation-delay:.1s}.w-ex:nth-child(2){animation-delay:.2s}.w-ex:nth-child(3){animation-delay:.3s}
+.w-ex:nth-child(4){animation-delay:.4s}.w-ex:nth-child(5){animation-delay:.5s}.w-ex:nth-child(6){animation-delay:.6s}
+@keyframes popIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+
+.start-btn{background:linear-gradient(135deg,var(--pink),var(--pink-dk));color:#fff;border:none;padding:18px 48px;border-radius:16px;font-size:21px;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;box-shadow:0 8px 32px rgba(190,24,93,0.25);display:block;margin:0 auto;-webkit-tap-highlight-color:transparent}
+.start-btn:active{transform:scale(.96)}
+
+/* Builder screen */
+.builder-header{text-align:center;margin-bottom:20px}
+.builder-header h2{font-size:24px;font-weight:800}
+.builder-header h2 .t{color:var(--teal-dk)}.builder-header h2 .p{color:var(--pink-dk)}
+.item-count{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--soft);border-radius:20px;padding:6px 16px;font-size:15px;font-weight:600;color:var(--muted);margin-top:8px}
+.item-count strong{color:var(--pink-dk)}
+
+/* Room visualization - the grid of items */
+.room-wrap{background:var(--card);border:2px dashed var(--teal);border-radius:20px;padding:20px;margin-bottom:20px;min-height:150px;position:relative;overflow:hidden}
+.room-wrap::before{content:'🏠';position:absolute;top:8px;left:8px;font-size:20px;opacity:.3}
+.room-label{text-align:center;font-size:14px;color:var(--teal-dk);font-weight:600;margin-bottom:12px}
+.room-items{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.room-item{background:linear-gradient(135deg,#F0FDFA,#ECFDF5);border:1.5px solid rgba(13,148,136,0.15);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:8px;animation:itemPop .4s cubic-bezier(.34,1.56,.64,1);position:relative}
+@keyframes itemPop{from{transform:scale(0) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.room-item:nth-child(even){background:linear-gradient(135deg,#FDF2F8,#FCE7F3);border-color:rgba(190,24,93,0.12)}
+.room-item:nth-child(3n){background:linear-gradient(135deg,#F0F9FF,#E0F2FE);border-color:rgba(12,74,110,0.12)}
+.ri-emoji{font-size:24px}
+.ri-text{font-size:15px;font-weight:600;color:var(--text)}
+.ri-who{font-size:11px;color:var(--muted);display:block}
+.ri-del{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;border:none;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.room-item:hover .ri-del,.room-item:active .ri-del{opacity:1}
+.room-empty{text-align:center;color:var(--muted);font-size:16px;padding:20px 0}
+
+/* Add section */
+.add-section{background:var(--card);border-radius:16px;border:1px solid var(--soft);padding:20px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+.add-label{font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px}
+.add-sub{font-size:14px;color:var(--muted);margin-bottom:14px}
+
+.who-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.who{padding:8px 14px;border-radius:10px;font-size:14px;font-weight:600;font-family:'Heebo',sans-serif;cursor:pointer;border:2px solid var(--soft);background:transparent;color:var(--muted);transition:all .3s;-webkit-tap-highlight-color:transparent}
+.who.active{color:#fff}
+.who[data-w="grandparent"].active{background:var(--teal-dk);border-color:var(--teal-dk)}
+.who[data-w="parent"].active{background:var(--pink-dk);border-color:var(--pink-dk)}
+.who[data-w="child"].active{background:var(--blue-dk);border-color:var(--blue-dk)}
+.who[data-w="toddler"].active{background:var(--pink);border-color:var(--pink)}
+
+/* Quick picks */
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pick{background:var(--bg);border:1.5px solid var(--soft);border-radius:12px;padding:10px 14px;font-size:15px;cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:6px}
+.pick:active{transform:scale(.95)}
+.pick:hover{border-color:var(--teal);background:#F0FDFA}
+
+.custom-row{display:flex;gap:8px;align-items:center}
+.custom-emoji{width:50px;padding:10px;border:2px solid var(--soft);border-radius:12px;font-size:18px;text-align:center;font-family:'Heebo',sans-serif;background:var(--bg)}
+.custom-emoji:focus{outline:none;border-color:var(--pink)}
+.custom-text{flex:1;padding:12px 14px;border:2px solid var(--soft);border-radius:12px;font-size:16px;font-family:'Heebo',sans-serif;color:var(--text);text-align:right;direction:rtl;background:var(--bg)}
+.custom-text:focus{outline:none;border-color:var(--pink)}
+.custom-text::placeholder{color:#CBD5E1}
+.custom-add{background:var(--teal);color:var(--dark);border:none;width:44px;height:44px;border-radius:12px;font-size:22px;font-weight:800;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.custom-add:active{transform:scale(.9)}
+
+/* Fun meter */
+.fun-meter{background:var(--card);border-radius:14px;border:1px solid var(--soft);padding:16px 20px;margin-bottom:16px;text-align:center}
+.fun-label{font-size:14px;color:var(--muted);margin-bottom:8px}
+.fun-bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin-bottom:6px}
+.fun-fill{height:100%;border-radius:6px;transition:width .5s ease,background .5s ease;background:linear-gradient(90deg,var(--teal),var(--pink),var(--sky))}
+.fun-text{font-size:16px;font-weight:700}
+
+/* Actions */
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.act{padding:10px 20px;border-radius:11px;font-size:15px;font-weight:600;font-family:'Heebo',sans-serif;cursor:pointer;border:1.5px solid var(--soft);background:var(--card);color:var(--text);-webkit-tap-highlight-color:transparent}
+.act:active{transform:scale(.96)}
+.act.share{background:var(--teal);color:var(--dark);border-color:var(--teal)}
+
+.footer{text-align:center;margin-top:24px;font-size:14px;color:var(--muted);line-height:1.8}
+.footer a{color:var(--teal-dk);text-decoration:none;font-weight:600}
+
+@media(max-width:480px){.app{padding:20px 14px 80px}.welcome h1{font-size:27px}.picks{gap:6px}.pick{padding:8px 12px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- WELCOME -->
+  <div class="screen active" id="scrWelcome">
+    <div class="welcome">
+      <div class="w-room">🏰</div>
+      <h1>הממ"ד <span class="p">הכי מגניב</span> <span class="t">בעולם</span></h1>
+      <p>אם היה לנו ממ"ד חלומות — מה היה בו? כל אחד מציע תוספת אחת. ביחד בונים את הממ"ד הכי מגוחך, מצחיק ומדהים שיש.</p>
+      <div class="w-sub">כי הומור הוא כלי הגנה אמיתי — לא בריחה. 💪</div>
+
+      <div class="w-examples">
+        <div class="w-ex">🖥️ מחשב גיימינג</div>
+        <div class="w-ex">🛁 ג'קוזי</div>
+        <div class="w-ex">🍫 בר שוקולד</div>
+        <div class="w-ex">🔭 טלסקופ</div>
+        <div class="w-ex">🎢 מגלשה</div>
+        <div class="w-ex">🐕 פינת חיות</div>
+      </div>
+
+      <button class="start-btn" onclick="startBuild()">🏰 יאללה, בונים!</button>
+    </div>
+  </div>
+
+  <!-- BUILDER -->
+  <div class="screen" id="scrBuild">
+    <div class="builder-header">
+      <h2>הממ"ד <span class="p">שלנו</span> <span class="t">נבנה!</span></h2>
+      <div class="item-count">🏰 <strong id="countNum">0</strong> דברים בממ"ד</div>
+    </div>
+
+    <div class="room-wrap">
+      <div class="room-label">✨ מה יש בממ"ד שלנו:</div>
+      <div class="room-items" id="roomItems">
+        <div class="room-empty" id="emptyRoom">עדיין ריק... מי מוסיף ראשון? 🤔</div>
+      </div>
+    </div>
+
+    <div class="fun-meter">
+      <div class="fun-label">מד מגניבות 😎</div>
+      <div class="fun-bar"><div class="fun-fill" id="funFill" style="width:0%"></div></div>
+      <div class="fun-text" id="funText">עדיין בהתחלה...</div>
+    </div>
+
+    <div class="add-section">
+      <div class="add-label">➕ מי מוסיף/ה?</div>
+      <div class="who-row">
+        <button class="who active" data-w="child" onclick="pickWho(this)">👧 ילד/ה</button>
+        <button class="who" data-w="parent" onclick="pickWho(this)">👩 הורה</button>
+        <button class="who" data-w="grandparent" onclick="pickWho(this)">👴 סבא/סבתא</button>
+        <button class="who" data-w="toddler" onclick="pickWho(this)">👶 קטן/ה</button>
+      </div>
+
+      <div class="add-sub">בחרו מהרשימה או כתבו משלכם:</div>
+      <div class="picks" id="picks"></div>
+
+      <div class="custom-row">
+        <input class="custom-emoji" id="cEmoji" placeholder="🎁" maxlength="2">
+        <input class="custom-text" id="cText" placeholder="משהו מטורף שאין באף ממ״ד...">
+        <button class="custom-add" onclick="addCustom()">+</button>
+      </div>
+    </div>
+
+    <div class="acts">
+      <button class="act share" onclick="shareRoom()">📲 שמירה ושיתוף</button>
+      <button class="act" onclick="clearRoom()">🗑️ ננקה ונתחיל</button>
+    </div>
+
+    <div class="footer">
+      <a href="tel:*5486">*5486</a> — המרכז לחוסן ארצי<br>
+      Israel Trauma Coalition · israeltraumacoalition.org
+    </div>
+  </div>
+
+</div>
+
+<script>
+var items=[];
+var currentWho='child';
+var whoNames={'grandparent':'סבא/סבתא','parent':'הורה','child':'ילד/ה','toddler':'קטן/ה'};
+
+var pickOptions=[
+  {e:'🖥️',t:'מחשב גיימינג ענק'},{e:'🛁',t:'ג\'קוזי עם בועות'},{e:'🍫',t:'בר שוקולד אינסופי'},
+  {e:'🔭',t:'טלסקופ לחלל'},{e:'🎢',t:'מגלשה מהתקרה'},{e:'🐕',t:'פינת חיות מחמד'},
+  {e:'🎮',t:'פלייסטיישן 10'},{e:'🍕',t:'מכונת פיצה אוטומטית'},{e:'🏊',t:'בריכת שחייה'},
+  {e:'🎤',t:'מכונת קריוקי'},{e:'🛏️',t:'מיטת קפיצה ענקית'},{e:'🌈',t:'תקרה שמשנה צבעים'},
+  {e:'🤖',t:'רובוט שמנקה'},{e:'🎪',t:'קרקס מיני'},{e:'🧊',t:'מכונת גלידה'},
+  {e:'🎬',t:'קולנוע עם פופקורן'},{e:'🚀',t:'סימולטור חלל'},{e:'🎸',t:'חדר הקלטות'},
+  {e:'🏰',t:'מגדל טיפוס'},{e:'🦄',t:'חד-קרן אמיתי'},{e:'⏱️',t:'מכונת זמן'},
+  {e:'🌊',t:'גל גלישה מלאכותי'},{e:'🎨',t:'קירות שאפשר לצייר עליהם'},{e:'🧸',t:'דובי ענק בגובה 2 מטר'},
+  {e:'🍩',t:'מכונת דונאטס'},{e:'📚',t:'ספרייה מעגלית'},
+  {e:'🐱',t:'100 חתולים'},{e:'🎵',t:'רצפה מנגנת'},{e:'☁️',t:'ענן שאפשר לשבת עליו'}
+];
+
+var funLevels=[
+  {min:0,text:'עדיין בהתחלה...',pct:0},
+  {min:1,text:'מתחיל להיות מעניין!',pct:10},
+  {min:3,text:'לא רע! 😄',pct:25},
+  {min:5,text:'ממ"ד ברמה גבוהה! 🔥',pct:45},
+  {min:8,text:'WOW — ממ"ד מטורף! 🤩',pct:65},
+  {min:12,text:'הממ"ד הכי מגניב בעולם!! 🏆',pct:85},
+  {min:16,text:'חרגנו מכל דמיון!!! 🚀🌟💥',pct:100}
+];
+
+function startBuild(){
+  showScreen('scrBuild');
+  shufflePicks();
+}
+
+function shufflePicks(){
+  var container=document.getElementById('picks');
+  container.innerHTML='';
+  var shuffled=pickOptions.sort(function(){return 0.5-Math.random()}).slice(0,6);
+  shuffled.forEach(function(p){
+    var d=document.createElement('div');
+    d.className='pick';
+    d.innerHTML='<span>'+p.e+'</span><span>'+escH(p.t)+'</span>';
+    d.onclick=function(){addItem(p.e,p.t);this.style.opacity='.3';this.style.pointerEvents='none'};
+    container.appendChild(d);
+  });
+}
+
+function pickWho(el){
+  document.querySelectorAll('.who').forEach(function(w){w.classList.remove('active')});
+  el.classList.add('active');
+  currentWho=el.dataset.w;
+}
+
+function addItem(emoji,text){
+  items.push({e:emoji,t:text,w:currentWho});
+  renderRoom();
+  updateFun();
+  if(items.length%6===0) shufflePicks(); // refresh picks every 6 items
+}
+
+function addCustom(){
+  var e=document.getElementById('cEmoji').value.trim()||'🎁';
+  var t=document.getElementById('cText').value.trim();
+  if(!t)return;
+  addItem(e,t);
+  document.getElementById('cEmoji').value='';
+  document.getElementById('cText').value='';
+}
+
+function removeItem(idx){
+  items.splice(idx,1);
+  renderRoom();
+  updateFun();
+}
+
+function renderRoom(){
+  var container=document.getElementById('roomItems');
+  var empty=document.getElementById('emptyRoom');
+  if(empty)empty.remove();
+  container.innerHTML='';
+  if(items.length===0){
+    container.innerHTML='<div class="room-empty" id="emptyRoom">עדיין ריק... מי מוסיף ראשון? 🤔</div>';
+  }
+  items.forEach(function(item,i){
+    var d=document.createElement('div');
+    d.className='room-item';
+    d.innerHTML='<span class="ri-emoji">'+item.e+'</span><span class="ri-text">'+escH(item.t)+'<span class="ri-who">'+whoNames[item.w]+'</span></span><button class="ri-del" onclick="removeItem('+i+')">✕</button>';
+    container.appendChild(d);
+  });
+  document.getElementById('countNum').textContent=items.length;
+}
+
+function updateFun(){
+  var n=items.length;
+  var level=funLevels[0];
+  for(var i=funLevels.length-1;i>=0;i--){
+    if(n>=funLevels[i].min){level=funLevels[i];break}
+  }
+  document.getElementById('funFill').style.width=level.pct+'%';
+  document.getElementById('funText').textContent=level.text;
+}
+
+function clearRoom(){
+  if(items.length>0 && !confirm('בטוחים? כל הממ"ד יימחק!'))return;
+  items=[];renderRoom();updateFun();shufflePicks();
+}
+
+function shareRoom(){
+  var txt='\uFEFF\uD83C\uDFF0 הממ"ד הכי מגניב בעולם!\nIsrael Trauma Coalition\n\n';
+  txt+='מה יש בממ"ד שלנו:\n\n';
+  items.forEach(function(item){txt+=item.e+' '+item.t+' ('+whoNames[item.w]+')\n'});
+  txt+='\n\u2550\u2550\u2550\n'+items.length+' דברים! ';
+  var n=items.length;
+  if(n>=16)txt+='חרגנו מכל דמיון! \uD83D\uDE80';
+  else if(n>=12)txt+='הממ"ד הכי מגניב בעולם!! \uD83C\uDFC6';
+  else if(n>=8)txt+='ממ"ד מטורף! \uD83E\uDD29';
+  else if(n>=5)txt+='ממ"ד ברמה גבוהה! \uD83D\uDD25';
+  else txt+='רק התחלנו! \uD83D\uDE04';
+  txt+='\n\n\uD83D\uDCDE *5486 | israeltraumacoalition.org';
+  if(navigator.share){navigator.share({title:'\uD83C\uDFF0 הממ"ד הכי מגניב',text:txt}).catch(function(){dl(txt)})}else dl(txt);
+}
+function dl(t){var b=new Blob([t],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='הממד_הכי_מגניב.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u)}
+
+function showScreen(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function escH(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+</script>
+</body>
+</html>
